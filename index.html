@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Jazba – community reviews</title>
+<meta name="claude:search" content="Jazba is a colourful community review board where people rate and comment on causes, clubs, events, sports, arts, environment and learning groups. Browse colour-coded listings, filter by category, leave star ratings and comments, and add your own listing. Bold sticker-style design with live shared reviews.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#EEF0FF;--surface:#fff;--ink:#14142B;--muted:#55587A;--line:#14142B;--sh:#14142B;--brand:#4B3BFF;--brand-ink:#fff;--pop:#FF3D7F;--star:#FFB400;--dots:#D5D9F5;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0E0F24;--surface:#191B3C;--ink:#F2F3FF;--muted:#A3A8D2;--line:#F2F3FF;--sh:#000;--brand:#8F86FF;--brand-ink:#0E0F24;--pop:#FF6B9F;--dots:#1C1F45;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0E0F24;--surface:#191B3C;--ink:#F2F3FF;--muted:#A3A8D2;--line:#F2F3FF;--sh:#000;--brand:#8F86FF;--brand-ink:#0E0F24;--pop:#FF6B9F;--dots:#1C1F45;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;color:var(--ink);font:400 16px/1.55 "Instrument Sans",system-ui,sans-serif;background:var(--bg) radial-gradient(var(--dots) 1.5px,transparent 1.5px) 0 0/22px 22px}
+h1,h2,h3{font-family:"Bricolage Grotesque","Instrument Sans",sans-serif;line-height:1.05;margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--pop);outline-offset:3px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+header.top{display:flex;justify-content:space-between;align-items:center;padding:18px 0}
+.logo{font:800 30px "Bricolage Grotesque",sans-serif;letter-spacing:-1px}
+.logo i{font-style:normal;color:var(--pop)}
+.btn{border:2.5px solid var(--line);border-radius:14px;padding:10px 18px;background:var(--brand);color:var(--brand-ink);font-weight:600;cursor:pointer;box-shadow:4px 4px 0 var(--sh);transition:transform .12s,box-shadow .12s}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--sh)}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--sh)}
+.btn.ghost{background:var(--surface);color:var(--ink)}
+.btn[disabled]{opacity:.6}
+.hero{display:grid;grid-template-columns:1fr;gap:18px;padding:20px 0 8px;position:relative}
+.hero h1{font-size:clamp(42px,8.5vw,92px);font-weight:800;letter-spacing:-3px;max-width:11ch}
+.hero h1 span{background:linear-gradient(transparent 62%,#FFD84D 62%);color:var(--ink);padding:0 6px}
+.hero h1 span{color:#14142B}
+.sticker{position:absolute;right:0;top:6px;background:var(--pop);color:#fff;border:2.5px solid var(--line);border-radius:50%;width:112px;height:112px;display:flex;align-items:center;justify-content:center;text-align:center;font:800 15px/1.1 "Bricolage Grotesque",sans-serif;transform:rotate(12deg);box-shadow:4px 4px 0 var(--sh);animation:pop .7s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes pop{from{transform:rotate(-40deg) scale(0)}}
+@media(max-width:640px){.sticker{width:84px;height:84px;font-size:12px;top:-6px}}
+.hero p{max-width:50ch;color:var(--muted);font-size:18px;margin:0}
+.stats{display:flex;gap:12px;flex-wrap:wrap}
+.stat{background:var(--surface);border:2.5px solid var(--line);border-radius:14px;padding:8px 16px;box-shadow:3px 3px 0 var(--sh)}
+.stat b{font:800 26px "Bricolage Grotesque",sans-serif;display:block;line-height:1}
+.stat small{color:var(--muted)}
+.search{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+.search input,.search select{background:var(--surface);border:2.5px solid var(--line);border-radius:14px;padding:12px 14px;box-shadow:3px 3px 0 var(--sh)}
+.search input{flex:1 1 260px}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0 10px}
+.chip{border:2.5px solid var(--line);background:var(--c,var(--surface));color:#14142B;border-radius:999px;padding:7px 14px;cursor:pointer;font-weight:600}
+.chip.all{background:var(--surface);color:var(--ink)}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);box-shadow:3px 3px 0 var(--pop)}
+.meta{color:var(--muted);font-size:14px;margin:6px 0 16px;font-weight:500}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:22px;padding-bottom:50px}
+.card{background:var(--surface);border:2.5px solid var(--line);border-radius:20px;padding:0;text-align:left;cursor:pointer;display:flex;flex-direction:column;overflow:hidden;box-shadow:6px 6px 0 var(--sh);transition:transform .15s,box-shadow .15s}
+.card:hover{transform:translate(-3px,-3px);box-shadow:9px 9px 0 var(--sh)}
+.band{background:var(--c);color:#14142B;display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:2.5px solid var(--line);font-weight:600;font-size:14px}
+.band em{font-style:normal;font-size:30px;line-height:1}
+.body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:10px;flex:1}
+.card h3{font-size:25px;font-weight:800;letter-spacing:-.5px}
+.card p{margin:0;color:var(--muted);font-size:15px}
+.stars{color:var(--star);letter-spacing:2px;white-space:nowrap}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px;color:var(--muted);margin-top:auto;padding-top:6px}
+.row b{color:var(--ink)}
+.empty{grid-column:1/-1;text-align:center;padding:40px 10px;color:var(--muted);background:var(--surface);border:2.5px dashed var(--line);border-radius:20px}
+.overlay{position:fixed;inset:0;background:rgba(10,10,30,.6);display:none;justify-content:flex-end;z-index:20}
+.overlay.on{display:flex}
+.panel{background:var(--bg);width:min(580px,100%);height:100%;overflow:auto;border-left:2.5px solid var(--line);padding:calc(20px + env(safe-area-inset-top,0px)) 22px calc(30px + env(safe-area-inset-bottom,0px))}
+.panel h2{font-size:38px;font-weight:800;letter-spacing:-1px;margin:14px 0 8px}
+.close{float:right}
+.pill{display:inline-block;background:var(--c);color:#14142B;border:2.5px solid var(--line);border-radius:999px;padding:3px 12px;font-weight:600;font-size:14px}
+.sec{font-size:24px;margin:26px 0 10px}
+.field{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
+.field label{font-weight:600;font-size:14px}
+.field input,.field select,.field textarea{background:var(--surface);border:2.5px solid var(--line);border-radius:12px;padding:10px 12px;width:100%}
+.rate{display:flex;gap:2px}
+.rate button{background:none;border:0;font-size:36px;cursor:pointer;color:var(--dots);-webkit-text-stroke:1.5px var(--ink);padding:0 3px;line-height:1;transition:transform .1s}
+.rate button:hover{transform:scale(1.2) rotate(-6deg)}
+.rate button.on{color:var(--star)}
+.cmt{display:flex;gap:12px;background:var(--surface);border:2.5px solid var(--line);border-radius:16px;padding:12px 14px;margin:12px 0;box-shadow:3px 3px 0 var(--sh)}
+.av{flex:none;width:40px;height:40px;border-radius:50%;border:2.5px solid var(--line);display:flex;align-items:center;justify-content:center;font:800 17px "Bricolage Grotesque",sans-serif;color:#14142B}
+.cmt p{margin:4px 0 0;overflow-wrap:anywhere}
+.where{font-size:14px;font-weight:600}
+.info{display:grid;gap:10px;margin:16px 0 0}
+.info div{background:var(--surface);border:2.5px solid var(--line);border-radius:14px;padding:10px 14px;box-shadow:3px 3px 0 var(--sh)}
+.info small{display:block;color:var(--muted);font-weight:600}
+.note{font-size:13px;color:var(--muted);padding-bottom:40px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div class="logo">jazba<i>.</i></div><button class="btn" id="addBtn">Add a listing</button></header>
+<section class="hero">
+<div class="sticker">rated by neighbours</div>
+<h1>Find what's worth <span>showing up</span> for.</h1>
+<p>Review the causes, clubs, events and habits that bring people together. Rate it, say what it was like, and help the next person decide.</p>
+<div class="stats" id="stats"></div>
+<div class="search">
+<input id="q" type="search" placeholder="Search by name or keyword" aria-label="Search listings">
+<select id="sort" aria-label="Sort listings"><option value="top">Top rated</option><option value="talk">Most discussed</option><option value="new">Newest</option></select>
+</div>
+<div class="chips" id="chips" role="group" aria-label="Filter by category"></div>
+</section>
+<div class="meta" id="count"></div>
+<main class="grid" id="grid"></main>
+<p class="note" id="note">Loading shared reviews…</p>
+</div>
+<div class="overlay" id="ov" role="dialog" aria-modal="true" aria-label="Listing details"><div class="panel" id="panel"></div></div>
+
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {getFirestore,collection,doc,setDoc,onSnapshot} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+/* STEP 1: paste your own Firebase web-app config here (see README.md) */
+const firebaseConfig={apiKey:"YOUR_API_KEY",authDomain:"YOUR_PROJECT.firebaseapp.com",projectId:"YOUR_PROJECT_ID",appId:"YOUR_APP_ID"};
+const CATS=[["Causes & volunteering","🤝","#FF9DB8"],["Hobbies & clubs","🎲","#FFD24D"],["Local events","🎪","#7FDDF5"],["Sports","🏏","#93E58E"],["Arts & culture","🎨","#C9ADFF"],["Environment","🌱","#62E3B4"],["Learning","📚","#86B6FF"]];
+const meta=n=>CATS.find(c=>c[0]===n)||["","✨","#DDD"];
+const SEED=[
+{id:"s1",title:"Sunday lake cleanup",cat:"Environment",desc:"Weekly volunteer morning to pick up waste around the town lake. Gloves and bags are provided.",t:1,r:[]},
+{id:"s2",title:"Street chess circle",cat:"Hobbies & clubs",desc:"Open boards every evening near the market. Beginners are welcome and get paired fairly.",t:2,r:[]},
+{id:"s3",title:"Neighbourhood library drive",cat:"Learning",desc:"Residents donate and swap books so every lane has a shelf kids can reach.",t:3,r:[]},
+{id:"s4",title:"Weekend cricket league",cat:"Sports",desc:"Eight local teams, tennis-ball matches, free entry for anyone to watch.",t:4,r:[]},
+{id:"s5",title:"Open mic under the banyan",cat:"Arts & culture",desc:"Poetry, songs and stand-up from anyone who signs up on the day.",t:5,r:[]},
+{id:"s6",title:"Blood donation camp",cat:"Causes & volunteering",desc:"Quarterly camp run with volunteers and a nearby hospital. Donors get a light meal.",t:6,r:[]}];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const avg=i=>i.r.length?i.r.reduce((a,b)=>a+b.s,0)/i.r.length:0;
+const star=n=>"★".repeat(Math.round(n))+"☆".repeat(5-Math.round(n));
+const $=id=>document.getElementById(id);
+const statHtml=i=>`<span class="stars" aria-hidden="true">${star(avg(i))}</span> <b>${i.r.length?avg(i).toFixed(1):"No ratings yet"}</b> · ${i.r.length} ${i.r.length===1?"review":"reviews"}`;
+const av=n=>{let h=0;for(const ch of n)h=(h*31+ch.charCodeAt(0))%CATS.length;return `<div class="av" style="background:${CATS[h][2]}" aria-hidden="true">${esc(n.trim().charAt(0).toUpperCase()||"?")}</div>`};
+const infoHtml=i=>{const r=[["📍","Where",i.where],["🗓️","When",i.when],["🙋","How to join",i.join]].filter(x=>x[2]);return r.length?`<div class="info">${r.map(x=>`<div><small>${x[0]} ${x[1]}</small>${esc(x[2])}</div>`).join("")}</div>`:""};
+let D=JSON.parse(JSON.stringify(SEED)),db=null,L=[],R=[],cat="All",open=null,pick=0;
+const rebuild=()=>{D=L.map(l=>({...l,r:R.filter(x=>x.lid===l.id).sort((a,b)=>b.t-a.t)}));render();refreshOpen()};
+const refreshOpen=()=>{if(!open)return;const i=D.find(x=>x.id===open);if(!i||!$("list"))return;$("list").innerHTML=comments(i);$("stat").innerHTML=statHtml(i)};
+const rows=s=>s.docs.map(d=>({...d.data(),id:d.id}));
+(async()=>{
+try{if(firebaseConfig.apiKey.startsWith("YOUR_"))throw 0;const fs=getFirestore(initializeApp(firebaseConfig));db={collection:n=>({onSnapshot:(f,e)=>onSnapshot(collection(fs,n),f,e)}),doc:p=>({set:d=>setDoc(doc(fs,p),d)})}}catch(e){db=null}
+if(!db){$("note").textContent="Read-only preview. Add your Firebase config in index.html to turn on posting for everyone.";return}
+$("note").textContent="Everyone who opens this page sees the same listings, ratings and comments, updated live.";
+const bad=()=>{$("note").textContent="Couldn't load shared data right now. Please refresh."};
+db.collection("listings").onSnapshot(s=>{if(s.empty&&!s.metadata.fromCache)SEED.forEach(({r,id,...x})=>db.doc("listings/"+id).set(x));L=rows(s);rebuild()},bad);
+db.collection("reviews").onSnapshot(s=>{R=rows(s);rebuild()},bad);
+})();
+
+function chips(){
+$("chips").innerHTML=`<button class="chip all" aria-pressed="${cat==="All"}" data-c="All">All</button>`+CATS.map(c=>`<button class="chip" style="--c:${c[2]}" aria-pressed="${c[0]===cat}" data-c="${esc(c[0])}">${c[1]} ${esc(c[0])}</button>`).join("");
+}
+$("chips").onclick=e=>{const b=e.target.closest(".chip");if(!b)return;cat=b.dataset.c;chips();render()};
+
+function render(){
+const q=$("q").value.trim().toLowerCase(),s=$("sort").value;
+let X=D.filter(i=>(cat==="All"||i.cat===cat)&&(!q||(i.title+" "+i.desc+" "+i.cat).toLowerCase().includes(q)));
+X.sort((a,b)=>s==="top"?avg(b)-avg(a)||b.r.length-a.r.length:s==="talk"?b.r.length-a.r.length:b.t-a.t);
+const rv=D.reduce((a,i)=>a+i.r.length,0);
+$("stats").innerHTML=`<div class="stat"><b>${D.length}</b><small>listings</small></div><div class="stat"><b>${rv}</b><small>reviews</small></div>`;
+$("count").textContent=X.length+(X.length===1?" listing":" listings");
+$("grid").innerHTML=X.length?X.map(i=>{const m=meta(i.cat);return `<button class="card" data-id="${esc(i.id)}" style="--c:${m[2]}"><div class="band"><span>${esc(i.cat)}</span><em aria-hidden="true">${m[1]}</em></div><div class="body"><h3>${esc(i.title)}</h3><p>${esc(i.desc)}</p>${i.where?`<div class="where">📍 ${esc(i.where)}</div>`:""}<div class="row"><span><span class="stars" aria-hidden="true">${star(avg(i))}</span> <b>${i.r.length?avg(i).toFixed(1):"New"}</b></span><span>${i.r.length} ${i.r.length===1?"review":"reviews"}</span></div></div></button>`}).join(""):`<div class="empty"><h3>Nothing matches yet</h3><p>Try another word, or add the first listing for this topic.</p></div>`;
+}
+$("q").oninput=render;$("sort").onchange=render;
+$("grid").onclick=e=>{const c=e.target.closest(".card");if(c)detail(c.dataset.id)};
+
+function show(html){$("panel").innerHTML=html;$("ov").classList.add("on");$("panel").scrollTop=0;const c=$("panel").querySelector(".close");c&&c.focus()}
+function hide(){$("ov").classList.remove("on");open=null}
+$("ov").onclick=e=>{if(e.target.id==="ov"||e.target.closest(".close"))hide()};
+document.addEventListener("keydown",e=>{if(e.key==="Escape")hide()});
+
+function comments(i){return i.r.length?i.r.map(c=>`<div class="cmt">${av(c.n)}<div><b>${esc(c.n)}</b> <span class="stars" aria-label="${c.s} stars">${star(c.s)}</span><p>${esc(c.x)}</p></div></div>`).join(""):`<p class="note" style="padding:8px 0">No comments yet. Be the first to share what it was like.</p>`}
+
+function detail(id){
+const i=D.find(x=>x.id===id);if(!i)return;open=id;pick=0;const m=meta(i.cat);
+show(`<button class="btn ghost close">Close</button><span class="pill" style="--c:${m[2]}">${m[1]} ${esc(i.cat)}</span><h2>${esc(i.title)}</h2><p>${esc(i.desc)}</p>
+<p id="stat">${statHtml(i)}</p>${infoHtml(i)}
+<h3 class="sec">Your review</h3>
+<div class="field"><label>Rating</label><div class="rate" id="rate">${[1,2,3,4,5].map(n=>`<button type="button" data-n="${n}" aria-label="${n} star${n>1?"s":""}">★</button>`).join("")}</div></div>
+<div class="field"><label for="nm">Your name</label><input id="nm" maxlength="40" placeholder="Name or nickname"></div>
+<div class="field"><label for="tx">Comment</label><textarea id="tx" rows="3" maxlength="500" placeholder="What was it like? What would you tell a newcomer?"></textarea></div>
+<div id="err" class="note" style="color:var(--pop);padding:0 0 10px;font-weight:600" role="alert"></div>
+<button class="btn" id="post">Post review</button>
+<h3 class="sec">Comments</h3>
+<div id="list">${comments(i)}</div>`);
+$("rate").onclick=e=>{const b=e.target.closest("button");if(!b)return;pick=+b.dataset.n;[...$("rate").children].forEach((x,k)=>x.classList.toggle("on",k<pick))};
+$("post").onclick=()=>{
+const n=$("nm").value.trim(),x=$("tx").value.trim();
+if(!pick)return $("err").textContent="Pick a star rating first.";
+if(!n)return $("err").textContent="Add your name so others know who wrote this.";
+if(!x)return $("err").textContent="Write a short comment.";
+if(!db)return $("err").textContent="Posting is not set up yet.";
+$("err").textContent="";$("post").disabled=true;
+db.doc("reviews/r"+Date.now()+Math.random().toString(36).slice(2,6)).set({lid:id,n,s:pick,x,t:Date.now()}).then(()=>{$("tx").value="";pick=0;[...$("rate").children].forEach(b=>b.classList.remove("on"));$("post").disabled=false}).catch(e=>{$("err").textContent=e&&e.code==="not_granted"?"You don't have permission to post here.":"Couldn't post. Please try again.";$("post").disabled=false})};
+}
+
+$("addBtn").onclick=()=>{
+show(`<button class="btn ghost close">Close</button><h2>Add a listing</h2><p style="color:var(--muted)">Share something people in your community can join, support or try.</p>
+<div class="field"><label for="nt">Name</label><input id="nt" maxlength="70" placeholder="e.g. Tree planting day"></div>
+<div class="field"><label for="nc">Category</label><select id="nc">${CATS.map(c=>`<option value="${esc(c[0])}">${c[1]} ${esc(c[0])}</option>`).join("")}</select></div>
+<div class="field"><label for="nd">What is it?</label><textarea id="nd" rows="3" maxlength="240" placeholder="What happens, and who is it for?"></textarea></div>
+<div class="field"><label for="nw">Where (optional)</label><input id="nw" maxlength="80" placeholder="e.g. Community hall"></div>
+<div class="field"><label for="nn">When (optional)</label><input id="nn" maxlength="80" placeholder="e.g. Saturdays, 7 am"></div>
+<div class="field"><label for="nj">How to join (optional)</label><input id="nj" maxlength="120" placeholder="e.g. Just walk in"></div>
+<div id="err" class="note" style="color:var(--pop);padding:0 0 10px;font-weight:600" role="alert"></div>
+<button class="btn" id="make">Publish listing</button>`);
+$("make").onclick=()=>{
+const t=$("nt").value.trim(),d=$("nd").value.trim();
+if(!t||!d)return $("err").textContent="Add a name and a short description.";
+if(!db)return $("err").textContent="Adding listings is not set up yet.";
+$("make").disabled=true;
+db.doc("listings/u"+Date.now()).set({title:t,cat:$("nc").value,desc:d,where:$("nw").value.trim(),when:$("nn").value.trim(),join:$("nj").value.trim(),t:Date.now()}).then(()=>{cat="All";chips();hide()}).catch(e=>{$("err").textContent="Couldn't add the listing. Please try again.";$("make").disabled=false})};
+};
+chips();render();
+</script>
+</body>
+</html>
